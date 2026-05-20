@@ -1,0 +1,1103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Krisha Beauty Parlour — Shahada, Maharashtra</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --rose:       #B4837A;
+    --rose-light: #E8CEC9;
+    --rose-pale:  #FDF7F4;
+    --rose-deep:  #7A4F48;
+    --ink:        #1C1713;
+    --ink-soft:   #5C4F47;
+    --cream:      #FAF6F2;
+    --white:      #FFFFFF;
+    --border:     rgba(180,131,122,0.18);
+    --serif:      'Cormorant Garamond', Georgia, serif;
+    --sans:       'DM Sans', sans-serif;
+    --nav-h:      68px;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--sans);
+    background: var(--cream);
+    color: var(--ink);
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    height: var(--nav-h);
+    background: rgba(250,246,242,0.88);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 0.5px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 clamp(1.5rem, 5vw, 4rem);
+  }
+
+  .nav-logo {
+    font-family: var(--serif);
+    font-size: 1.35rem;
+    font-weight: 400;
+    letter-spacing: 0.04em;
+    color: var(--ink);
+    text-decoration: none;
+  }
+
+  .nav-logo span { color: var(--rose); font-style: italic; }
+
+  .nav-links {
+    display: flex;
+    gap: 2.5rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-size: 0.8rem;
+    font-weight: 400;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--rose); }
+
+  .nav-cta {
+    font-family: var(--sans);
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--white);
+    background: var(--rose);
+    border: none;
+    padding: 0.6rem 1.4rem;
+    border-radius: 2px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background 0.2s, transform 0.15s;
+  }
+
+  .nav-cta:hover { background: var(--rose-deep); transform: translateY(-1px); }
+
+  .hamburger {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 4px;
+  }
+
+  .hamburger span {
+    display: block;
+    width: 22px;
+    height: 1.5px;
+    background: var(--ink);
+    transition: all 0.25s;
+  }
+
+  .mobile-menu {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: var(--cream);
+    z-index: 99;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2.5rem;
+  }
+
+  .mobile-menu.open { display: flex; }
+  .mobile-menu a {
+    font-family: var(--serif);
+    font-size: 2rem;
+    font-weight: 300;
+    color: var(--ink);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .mobile-menu a:hover { color: var(--rose); }
+  .mobile-close {
+    position: absolute;
+    top: 1.5rem;
+    right: 1.5rem;
+    font-size: 1.8rem;
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: var(--ink-soft);
+    line-height: 1;
+  }
+
+  /* ── SECTIONS ── */
+  section { padding: clamp(4rem, 8vw, 7rem) clamp(1.5rem, 5vw, 4rem); }
+
+  .eyebrow {
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--rose);
+    margin-bottom: 1rem;
+    display: block;
+  }
+
+  h1, h2, h3 {
+    font-family: var(--serif);
+    font-weight: 300;
+    line-height: 1.2;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: calc(92vh - var(--nav-h));
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+    padding-top: clamp(3rem, 6vw, 5rem);
+    padding-bottom: clamp(3rem, 6vw, 5rem);
+    overflow: hidden;
+  }
+
+  .hero-content { max-width: 580px; }
+
+  .hero h1 {
+    font-size: clamp(2.8rem, 5.5vw, 4.8rem);
+    color: var(--ink);
+    margin-bottom: 1.5rem;
+    letter-spacing: -0.01em;
+  }
+
+  .hero h1 em {
+    font-style: italic;
+    color: var(--rose);
+  }
+
+  .hero-sub {
+    font-size: 1.05rem;
+    color: var(--ink-soft);
+    max-width: 440px;
+    margin-bottom: 2.5rem;
+    font-weight: 300;
+    line-height: 1.8;
+  }
+
+  .btn-primary {
+    display: inline-block;
+    font-family: var(--sans);
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--white);
+    background: var(--rose);
+    padding: 1rem 2.2rem;
+    border-radius: 2px;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+  }
+
+  .btn-primary:hover {
+    background: var(--rose-deep);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(122,79,72,0.18);
+  }
+
+  .btn-ghost {
+    display: inline-block;
+    font-family: var(--sans);
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--rose);
+    background: transparent;
+    padding: 1rem 2rem;
+    border-radius: 2px;
+    text-decoration: none;
+    border: 0.5px solid var(--rose);
+    cursor: pointer;
+    transition: all 0.2s;
+    margin-left: 1rem;
+  }
+
+  .btn-ghost:hover { background: var(--rose-pale); transform: translateY(-2px); }
+
+  .hero-visual {
+    position: relative;
+    height: clamp(380px, 55vw, 620px);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+
+  .hero-visual-inner {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(145deg, #E8CEC9 0%, #C9958C 40%, #A0655C 100%);
+    display: flex;
+    align-items: flex-end;
+    padding: 2.5rem;
+  }
+
+  .hero-tag {
+    background: rgba(255,255,255,0.85);
+    backdrop-filter: blur(8px);
+    border-radius: 2px;
+    padding: 1rem 1.4rem;
+    font-family: var(--serif);
+    font-size: 1.1rem;
+    font-style: italic;
+    color: var(--rose-deep);
+  }
+
+  .hero-float {
+    position: absolute;
+    top: 2rem;
+    right: -1.5rem;
+    background: var(--white);
+    border: 0.5px solid var(--border);
+    border-radius: 2px;
+    padding: 1rem 1.25rem;
+    font-size: 0.78rem;
+    color: var(--ink-soft);
+    white-space: nowrap;
+    box-shadow: 0 12px 40px rgba(28,23,19,0.08);
+  }
+
+  .hero-float strong { display: block; font-weight: 500; color: var(--ink); font-size: 1.1rem; margin-bottom: 2px; font-family: var(--serif); }
+
+  /* ── TRUST BAR ── */
+  .trust-bar {
+    background: var(--rose-pale);
+    border-top: 0.5px solid var(--border);
+    border-bottom: 0.5px solid var(--border);
+    padding: 1.5rem clamp(1.5rem, 5vw, 4rem);
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+  }
+
+  .trust-item {
+    text-align: center;
+    font-size: 0.82rem;
+    color: var(--ink-soft);
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .trust-item strong {
+    font-family: var(--serif);
+    font-size: 1.5rem;
+    font-weight: 300;
+    color: var(--rose-deep);
+  }
+
+  /* ── WHY KRISHA ── */
+  .why { background: var(--white); }
+
+  .why-inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(3rem, 6vw, 6rem);
+    align-items: center;
+  }
+
+  .why h2 {
+    font-size: clamp(2rem, 3.5vw, 3rem);
+    margin-bottom: 1.25rem;
+    color: var(--ink);
+  }
+
+  .why-body {
+    font-size: 1rem;
+    color: var(--ink-soft);
+    font-weight: 300;
+    margin-bottom: 2.5rem;
+    line-height: 1.85;
+  }
+
+  .pillars { display: flex; flex-direction: column; gap: 1.5rem; }
+
+  .pillar {
+    display: flex;
+    gap: 1.25rem;
+    align-items: flex-start;
+  }
+
+  .pillar-icon {
+    width: 40px;
+    height: 40px;
+    min-width: 40px;
+    background: var(--rose-pale);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 2px;
+  }
+
+  .pillar-icon svg { width: 18px; height: 18px; stroke: var(--rose); fill: none; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+
+  .pillar-title { font-size: 0.92rem; font-weight: 500; color: var(--ink); margin-bottom: 0.2rem; }
+  .pillar-body { font-size: 0.88rem; color: var(--ink-soft); line-height: 1.7; }
+
+  .why-visual {
+    background: linear-gradient(160deg, #F0D9D5 0%, #D9A49C 50%, #C08078 100%);
+    border-radius: 4px;
+    height: clamp(340px, 45vw, 540px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .why-visual::before {
+    content: '';
+    position: absolute;
+    bottom: -30%;
+    right: -20%;
+    width: 70%;
+    height: 70%;
+    background: rgba(255,255,255,0.08);
+    border-radius: 50%;
+  }
+
+  .why-visual-text {
+    font-family: var(--serif);
+    font-size: clamp(2.5rem, 4vw, 4rem);
+    font-style: italic;
+    font-weight: 300;
+    color: rgba(255,255,255,0.85);
+    text-align: center;
+    line-height: 1.3;
+    z-index: 1;
+    padding: 2rem;
+  }
+
+  /* ── SERVICES ── */
+  .services { background: var(--rose-pale); }
+
+  .services-head { text-align: center; max-width: 560px; margin: 0 auto 4rem; }
+  .services-head h2 { font-size: clamp(2rem, 3.5vw, 3rem); margin-bottom: 1rem; }
+  .services-head p { font-size: 1rem; color: var(--ink-soft); font-weight: 300; }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1.5px;
+    border: 1.5px solid var(--border);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+
+  .service-card {
+    background: var(--white);
+    padding: 2.5rem 2rem;
+    transition: background 0.25s;
+    cursor: default;
+  }
+
+  .service-card:hover { background: var(--rose-pale); }
+
+  .service-num {
+    font-family: var(--serif);
+    font-size: 2.5rem;
+    font-weight: 300;
+    color: var(--rose-light);
+    line-height: 1;
+    margin-bottom: 1rem;
+  }
+
+  .service-title { font-family: var(--serif); font-size: 1.3rem; font-weight: 400; color: var(--ink); margin-bottom: 0.6rem; }
+  .service-body { font-size: 0.85rem; color: var(--ink-soft); line-height: 1.7; }
+  .service-badge {
+    display: inline-block;
+    font-size: 0.68rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--rose-deep);
+    background: #F0D9D5;
+    padding: 3px 10px;
+    border-radius: 2px;
+    margin-top: 1rem;
+  }
+
+  /* ── ALTERNATING ── */
+  .alt-section { background: var(--white); }
+
+  .alt-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(2.5rem, 5vw, 5rem);
+    align-items: center;
+    padding: clamp(3rem, 5vw, 4.5rem) 0;
+    border-bottom: 0.5px solid var(--border);
+  }
+
+  .alt-row:last-child { border-bottom: none; }
+  .alt-row.reverse { direction: rtl; }
+  .alt-row.reverse > * { direction: ltr; }
+
+  .alt-visual {
+    border-radius: 4px;
+    overflow: hidden;
+    height: clamp(280px, 38vw, 460px);
+  }
+
+  .alt-visual-inner {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .av1 { background: linear-gradient(135deg, #E8CEC9, #C9958C); }
+  .av2 { background: linear-gradient(135deg, #D9B8B4, #B47A74); }
+  .av3 { background: linear-gradient(135deg, #C9A49C, #9A6158); }
+
+  .av-label {
+    font-family: var(--serif);
+    font-size: clamp(1.4rem, 2.5vw, 2rem);
+    font-style: italic;
+    color: rgba(255,255,255,0.9);
+    text-align: center;
+    padding: 1.5rem;
+    line-height: 1.4;
+  }
+
+  .alt-content h2 { font-size: clamp(1.8rem, 3vw, 2.8rem); margin-bottom: 1rem; color: var(--ink); }
+  .alt-content p { font-size: 0.95rem; color: var(--ink-soft); line-height: 1.85; font-weight: 300; }
+
+  /* ── TESTIMONIALS ── */
+  .testimonials { background: var(--ink); }
+  .testimonials .eyebrow { color: var(--rose-light); }
+  .testimonials-head { text-align: center; margin-bottom: 3.5rem; }
+  .testimonials-head h2 { font-size: clamp(2rem, 3.5vw, 3rem); color: var(--white); }
+
+  .tcard-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .tcard {
+    background: rgba(255,255,255,0.05);
+    border: 0.5px solid rgba(255,255,255,0.1);
+    border-radius: 4px;
+    padding: 2rem;
+    transition: background 0.2s, transform 0.2s;
+  }
+
+  .tcard:hover { background: rgba(255,255,255,0.08); transform: translateY(-3px); }
+
+  .tcard-stars { color: var(--rose-light); font-size: 0.9rem; margin-bottom: 1.25rem; letter-spacing: 2px; }
+
+  .tcard-quote {
+    font-family: var(--serif);
+    font-size: 1.1rem;
+    font-style: italic;
+    font-weight: 300;
+    color: rgba(255,255,255,0.85);
+    line-height: 1.65;
+    margin-bottom: 1.5rem;
+  }
+
+  .tcard-divider { width: 2rem; height: 0.5px; background: var(--rose); margin-bottom: 1.25rem; }
+
+  .tcard-name { font-size: 0.82rem; font-weight: 500; color: var(--white); letter-spacing: 0.06em; }
+  .tcard-role { font-size: 0.78rem; color: rgba(255,255,255,0.45); margin-top: 2px; }
+
+  /* ── FAQ ── */
+  .faq { background: var(--cream); }
+  .faq-inner { max-width: 720px; margin: 0 auto; }
+  .faq-head { text-align: center; margin-bottom: 3.5rem; }
+  .faq-head h2 { font-size: clamp(2rem, 3.5vw, 3rem); margin-bottom: 0.75rem; }
+  .faq-head p { font-size: 0.95rem; color: var(--ink-soft); font-weight: 300; }
+
+  .faq-item {
+    border-bottom: 0.5px solid var(--border);
+    overflow: hidden;
+  }
+
+  .faq-q {
+    width: 100%;
+    background: none;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    text-align: left;
+    padding: 1.6rem 0;
+    font-family: var(--serif);
+    font-size: 1.15rem;
+    font-weight: 400;
+    color: var(--ink);
+    transition: color 0.2s;
+  }
+
+  .faq-q:hover { color: var(--rose); }
+
+  .faq-icon {
+    width: 22px;
+    height: 22px;
+    min-width: 22px;
+    border-radius: 50%;
+    border: 0.5px solid var(--rose);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.3s, background 0.2s;
+    color: var(--rose);
+    font-size: 1rem;
+    line-height: 1;
+  }
+
+  .faq-item.open .faq-icon { transform: rotate(45deg); background: var(--rose); color: var(--white); }
+
+  .faq-a {
+    font-size: 0.9rem;
+    color: var(--ink-soft);
+    line-height: 1.8;
+    font-weight: 300;
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s cubic-bezier(0.4,0,0.2,1), padding 0.3s;
+    padding-bottom: 0;
+  }
+
+  .faq-item.open .faq-a { max-height: 300px; padding-bottom: 1.5rem; }
+
+  /* ── FINAL CTA ── */
+  .final-cta {
+    background: var(--rose-pale);
+    text-align: center;
+    padding: clamp(5rem, 10vw, 9rem) clamp(1.5rem, 5vw, 4rem);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .final-cta::before {
+    content: 'K';
+    font-family: var(--serif);
+    font-size: 40vw;
+    font-weight: 300;
+    color: rgba(180,131,122,0.06);
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    line-height: 1;
+  }
+
+  .final-cta-inner { position: relative; z-index: 1; max-width: 580px; margin: 0 auto; }
+
+  .final-cta h2 {
+    font-size: clamp(2.2rem, 4vw, 4rem);
+    color: var(--ink);
+    margin-bottom: 1.25rem;
+    line-height: 1.2;
+  }
+
+  .final-cta p { font-size: 1rem; color: var(--ink-soft); font-weight: 300; margin-bottom: 2.5rem; }
+
+  .cta-group { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--ink);
+    color: rgba(255,255,255,0.55);
+    padding: 3.5rem clamp(1.5rem, 5vw, 4rem);
+  }
+
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 3rem;
+    margin-bottom: 3rem;
+    padding-bottom: 3rem;
+    border-bottom: 0.5px solid rgba(255,255,255,0.08);
+  }
+
+  .footer-brand {
+    font-family: var(--serif);
+    font-size: 1.5rem;
+    font-weight: 300;
+    color: var(--white);
+    margin-bottom: 0.75rem;
+  }
+
+  .footer-brand span { color: var(--rose-light); font-style: italic; }
+  .footer-tagline { font-size: 0.85rem; line-height: 1.7; max-width: 260px; }
+
+  .footer-col h4 {
+    font-size: 0.7rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--white);
+    margin-bottom: 1.25rem;
+    font-weight: 500;
+  }
+
+  .footer-col ul { list-style: none; }
+  .footer-col li { margin-bottom: 0.65rem; }
+  .footer-col a { font-size: 0.85rem; color: rgba(255,255,255,0.5); text-decoration: none; transition: color 0.2s; }
+  .footer-col a:hover { color: var(--rose-light); }
+
+  .footer-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+    font-size: 0.78rem;
+  }
+
+  .footer-bottom a { color: rgba(255,255,255,0.4); text-decoration: none; }
+
+  /* ── ANIMATIONS ── */
+  .fade-up {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+
+  .fade-up.visible { opacity: 1; transform: translateY(0); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    .nav-links { display: none; }
+    .hamburger { display: flex; }
+
+    .hero { grid-template-columns: 1fr; min-height: auto; gap: 2.5rem; }
+    .hero-visual { height: 300px; }
+    .hero-float { right: 1rem; top: 1rem; }
+
+    .why-inner { grid-template-columns: 1fr; }
+    .why-visual { height: 260px; order: -1; }
+
+    .alt-row { grid-template-columns: 1fr; }
+    .alt-row.reverse { direction: ltr; }
+    .alt-visual { height: 240px; }
+
+    .footer-grid { grid-template-columns: 1fr; gap: 2rem; }
+
+    .btn-ghost { margin-left: 0; margin-top: 0.5rem; }
+    .cta-group { flex-direction: column; align-items: center; }
+  }
+
+  @media (max-width: 500px) {
+    .trust-bar { justify-content: flex-start; gap: 1.5rem 2.5rem; }
+    .services-grid { grid-template-columns: 1fr; }
+  }
+
+  /* ── ACCESSIBILITY ── */
+  :focus-visible {
+    outline: 2px solid var(--rose);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0,0,0,0);
+    white-space: nowrap;
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav role="banner" aria-label="Main navigation">
+  <a href="#" class="nav-logo" aria-label="Krisha Beauty Parlour home">Krisha <span>Beauty</span></a>
+  <ul class="nav-links" role="list">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#why">About</a></li>
+    <li><a href="#testimonials">Reviews</a></li>
+    <li><a href="#faq">FAQ</a></li>
+  </ul>
+  <a href="https://wa.me/917410586460" class="nav-cta" target="_blank" rel="noopener">Book Now</a>
+  <button class="hamburger" aria-label="Open menu" aria-expanded="false" id="hamburger">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu" role="dialog" aria-modal="true" aria-label="Navigation menu">
+  <button class="mobile-close" id="mobileClose" aria-label="Close menu">&times;</button>
+  <a href="#services" class="mobile-link">Services</a>
+  <a href="#why" class="mobile-link">About</a>
+  <a href="#testimonials" class="mobile-link">Reviews</a>
+  <a href="#faq" class="mobile-link">FAQ</a>
+  <a href="https://wa.me/917410586460" class="btn-primary" target="_blank" rel="noopener">Book on WhatsApp</a>
+</div>
+
+<main id="main-content">
+
+  <!-- HERO -->
+  <section class="hero" aria-labelledby="hero-heading">
+    <div class="hero-content fade-up">
+      <span class="eyebrow">Krisha Beauty Parlour, Shahada, Maharashtra</span>
+      <h1 id="hero-heading">Look like yourself — only more <em>radiant.</em></h1>
+      <p class="hero-sub">In the middle of your busy life, you deserve an hour that's entirely yours. Every visit leaves you refreshed, confident, and genuinely cared for.</p>
+      <div>
+        <a href="https://wa.me/917410586460" class="btn-primary" target="_blank" rel="noopener">Book Your Visit</a>
+        <a href="#services" class="btn-ghost">See Services</a>
+      </div>
+    </div>
+    <div class="hero-visual fade-up" style="transition-delay:0.15s" aria-hidden="true">
+      <div class="hero-visual-inner">
+        <p class="hero-tag">"Where you stop rushing and start glowing."</p>
+      </div>
+      <div class="hero-float">
+        <strong>500+</strong>
+        Happy clients & counting
+      </div>
+    </div>
+  </section>
+
+  <!-- TRUST BAR -->
+  <div class="trust-bar" aria-label="At a glance">
+    <div class="trust-item"><strong>500+</strong> Happy clients</div>
+    <div class="trust-item"><strong>5★</strong> Rated parlour</div>
+    <div class="trust-item"><strong>10+</strong> Services offered</div>
+    <div class="trust-item"><strong>100%</strong> Hygienic practices</div>
+    <div class="trust-item"><strong>Walk-ins</strong> always welcome</div>
+  </div>
+
+  <!-- WHY KRISHA -->
+  <section class="why" id="why" aria-labelledby="why-heading">
+    <div class="why-inner">
+      <div class="fade-up">
+        <span class="eyebrow">Why Krisha</span>
+        <h2 id="why-heading">Where you stop rushing and start glowing.</h2>
+        <p class="why-body">We know your time is precious. That's why everything at Krisha — from the moment you walk in to the moment you leave — is designed to give you results you can feel, without the wait, the fuss, or the guilt of taking time for yourself.</p>
+        <div class="pillars" role="list">
+          <div class="pillar" role="listitem">
+            <div class="pillar-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M12 21.593c-5.63-5.539-11-10.297-11-14.402 0-3.791 3.068-5.191 5.281-5.191 1.312 0 4.151.501 5.719 4.457 1.59-3.968 4.464-4.447 5.726-4.447 2.54 0 5.274 1.621 5.274 5.181 0 4.069-5.136 8.625-11 14.402z"/></svg>
+            </div>
+            <div>
+              <p class="pillar-title">Real results, every time</p>
+              <p class="pillar-body">Skilled hands, quality products, and techniques that actually work on Indian skin tones and hair types.</p>
+            </div>
+          </div>
+          <div class="pillar" role="listitem">
+            <div class="pillar-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            </div>
+            <div>
+              <p class="pillar-title">Your schedule, respected</p>
+              <p class="pillar-body">We don't keep you waiting. Book a slot, arrive, and leave on time — every time.</p>
+            </div>
+          </div>
+          <div class="pillar" role="listitem">
+            <div class="pillar-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+            </div>
+            <div>
+              <p class="pillar-title">A space that feels like yours</p>
+              <p class="pillar-body">Clean, calm, and welcoming — a parlour where you exhale the moment you sit down.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="why-visual fade-up" style="transition-delay:0.15s" aria-hidden="true">
+        <p class="why-visual-text">Skilled hands.<br/>Genuine care.<br/>Every visit.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section class="services" id="services" aria-labelledby="services-heading">
+    <div class="services-head fade-up">
+      <span class="eyebrow">Our Services</span>
+      <h2 id="services-heading">Everything you need, done beautifully.</h2>
+      <p>From quick everyday grooming to full bridal transformations, we bring the same care and precision to every service.</p>
+    </div>
+    <div class="services-grid fade-up" role="list">
+      <div class="service-card" role="listitem">
+        <p class="service-num">01</p>
+        <p class="service-title">Threading & Waxing</p>
+        <p class="service-body">Precise, gentle, and long-lasting — skin that stays smooth for weeks.</p>
+        <span class="service-badge">Most loved</span>
+      </div>
+      <div class="service-card" role="listitem">
+        <p class="service-num">02</p>
+        <p class="service-title">Facials & Skin Care</p>
+        <p class="service-body">Brighten, hydrate, and restore — facials tailored to your skin, not a one-size script.</p>
+      </div>
+      <div class="service-card" role="listitem">
+        <p class="service-num">03</p>
+        <p class="service-title">Hair Styling & Care</p>
+        <p class="service-body">Cuts, colour, smoothening, and everything in between — your hair, your way.</p>
+      </div>
+      <div class="service-card" role="listitem">
+        <p class="service-num">04</p>
+        <p class="service-title">Bridal Packages</p>
+        <p class="service-body">Pre-bridal rituals, makeup, and styling to make your most important day feel effortless.</p>
+        <span class="service-badge">Book early</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ALTERNATING SECTIONS -->
+  <section class="alt-section" aria-label="Our approach">
+    <div style="padding: 0 clamp(1.5rem, 5vw, 4rem);">
+
+      <div class="alt-row fade-up">
+        <div class="alt-visual">
+          <div class="alt-visual-inner av1" aria-hidden="true">
+            <p class="av-label">Skincare that<br/>understands you</p>
+          </div>
+        </div>
+        <div class="alt-content">
+          <span class="eyebrow">Skin Care</span>
+          <h2>Skin that glows from the inside out.</h2>
+          <p>Every facial at Krisha begins with understanding your skin — its tone, texture, and what it actually needs that day. We use products suited to Indian skin and adapt our techniques to every individual. You'll leave brighter, not just cleaner.</p>
+        </div>
+      </div>
+
+      <div class="alt-row reverse fade-up">
+        <div class="alt-visual">
+          <div class="alt-visual-inner av2" aria-hidden="true">
+            <p class="av-label">Your best hair,<br/>every time</p>
+          </div>
+        </div>
+        <div class="alt-content">
+          <span class="eyebrow">Hair Care</span>
+          <h2>Hair that turns heads — naturally.</h2>
+          <p>Whether you need a trim that refreshes, a colour that transforms, or a smoothening treatment that lasts — our stylists listen before they touch. Because the best hair result is the one you actually asked for.</p>
+        </div>
+      </div>
+
+      <div class="alt-row fade-up">
+        <div class="alt-visual">
+          <div class="alt-visual-inner av3" aria-hidden="true">
+            <p class="av-label">Your day,<br/>unforgettable</p>
+          </div>
+        </div>
+        <div class="alt-content">
+          <span class="eyebrow">Bridal</span>
+          <h2>Ready for your most important day.</h2>
+          <p>Bridal beauty is about more than makeup — it's about feeling calm, confident, and completely yourself. Our bridal packages include pre-wedding rituals, trial sessions, and day-of styling, so nothing is left to chance. Start planning at least 4–6 weeks before your wedding.</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="testimonials" id="testimonials" aria-labelledby="testimonials-heading">
+    <div class="testimonials-head fade-up">
+      <span class="eyebrow">Reviews</span>
+      <h2 id="testimonials-heading">What our ladies are saying.</h2>
+    </div>
+    <div class="tcard-grid fade-up" role="list">
+      <article class="tcard" role="listitem">
+        <p class="tcard-stars" aria-label="5 stars">★★★★★</p>
+        <p class="tcard-quote">"I came in stressed from work and left feeling like a completely different person. The facial was incredible — my skin hasn't looked this good in years."</p>
+        <div class="tcard-divider" aria-hidden="true"></div>
+        <p class="tcard-name">Priya M.</p>
+        <p class="tcard-role">Working professional, Shahada</p>
+      </article>
+      <article class="tcard" role="listitem">
+        <p class="tcard-stars" aria-label="5 stars">★★★★★</p>
+        <p class="tcard-quote">"My bridal package was everything I hoped for. The team made sure I felt calm and beautiful on my big day. I couldn't have asked for more."</p>
+        <div class="tcard-divider" aria-hidden="true"></div>
+        <p class="tcard-name">Sneha R.</p>
+        <p class="tcard-role">Bride, 2024</p>
+      </article>
+      <article class="tcard" role="listitem">
+        <p class="tcard-stars" aria-label="5 stars">★★★★★</p>
+        <p class="tcard-quote">"I've been coming here every month for a year now. They know my skin, my preferences — it feels less like a parlour and more like family."</p>
+        <div class="tcard-divider" aria-hidden="true"></div>
+        <p class="tcard-name">Anita D.</p>
+        <p class="tcard-role">Regular client</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="faq" id="faq" aria-labelledby="faq-heading">
+    <div class="faq-inner">
+      <div class="faq-head fade-up">
+        <span class="eyebrow">FAQ</span>
+        <h2 id="faq-heading">Good questions deserve straight answers.</h2>
+        <p>Everything you need to know before your first visit.</p>
+      </div>
+      <div role="list" class="fade-up">
+        <div class="faq-item" role="listitem">
+          <button class="faq-q" aria-expanded="false">
+            Do I need to book in advance or can I walk in?
+            <span class="faq-icon" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-a" role="region">Both are welcome! We recommend booking a slot via WhatsApp for peak hours — evenings and weekends — so you're guaranteed your preferred time without waiting. Walk-ins are always welcome during quieter hours.</div>
+        </div>
+        <div class="faq-item" role="listitem">
+          <button class="faq-q" aria-expanded="false">
+            How far in advance should I book a bridal package?
+            <span class="faq-icon" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-a" role="region">We suggest booking at least 4–6 weeks before your wedding date, especially for pre-bridal rituals that work best as a series of sessions. The earlier you plan, the more relaxed your experience will be.</div>
+        </div>
+        <div class="faq-item" role="listitem">
+          <button class="faq-q" aria-expanded="false">
+            What products do you use? Are they safe for sensitive skin?
+            <span class="faq-icon" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-a" role="region">We use trusted, dermatologically tested brands suited to Indian skin tones. If you have a known allergy or very sensitive skin, just let us know when you arrive and we'll tailor our approach accordingly.</div>
+        </div>
+        <div class="faq-item" role="listitem">
+          <button class="faq-q" aria-expanded="false">
+            Do you offer packages or memberships for regular clients?
+            <span class="faq-icon" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-a" role="region">Yes! We have monthly grooming packages and loyalty benefits for our regular clients. Ask us about current offers when you visit, or drop us a message on WhatsApp and we'll share all the details.</div>
+        </div>
+        <div class="faq-item" role="listitem">
+          <button class="faq-q" aria-expanded="false">
+            Is Krisha suitable for young girls and teenagers?
+            <span class="faq-icon" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-a" role="region">Absolutely. We welcome ladies of all ages. For clients under 16, we simply recommend a parent or guardian accompany them for their first visit so everyone feels comfortable.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FINAL CTA -->
+  <section class="final-cta" aria-labelledby="cta-heading">
+    <div class="final-cta-inner fade-up">
+      <span class="eyebrow">Ready when you are</span>
+      <h2 id="cta-heading">You deserve this. Go ahead and book it.</h2>
+      <p>One message is all it takes. Tell us what you need, pick a time that works for you, and leave the rest to us.</p>
+      <div class="cta-group">
+        <a href="https://wa.me/917410586460" class="btn-primary" target="_blank" rel="noopener">Book on WhatsApp</a>
+        <a href="https://maps.google.com/?q=Krisha+Beauty+Parlour,+Aditya+Maternity+and+Eye+Hospital,+3,+Dongargaon+Rd,+Garib+Nawaz+Colony,+Mahalaxmi+Nagar,+Shahada,+Maharashtra+425409" class="btn-ghost" target="_blank" rel="noopener">Find Us on Maps</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- FOOTER -->
+<footer role="contentinfo">
+  <div class="footer-grid">
+    <div>
+      <p class="footer-brand">Krisha <span>Beauty</span></p>
+      <p class="footer-tagline">A parlour where every woman leaves feeling exactly like herself — only more radiant, more rested, and completely cared for.</p>
+    </div>
+    <nav class="footer-col" aria-label="Quick links">
+      <h4>Quick Links</h4>
+      <ul role="list">
+        <li><a href="#services">Services</a></li>
+        <li><a href="#why">About us</a></li>
+        <li><a href="#testimonials">Reviews</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ul>
+    </nav>
+    <div class="footer-col">
+      <h4>Visit Us</h4>
+      <ul role="list">
+        <li><a href="https://maps.google.com/?q=Krisha+Beauty+Parlour,+Aditya+Maternity+and+Eye+Hospital,+3,+Dongargaon+Rd,+Garib+Nawaz+Colony,+Mahalaxmi+Nagar,+Shahada,+Maharashtra+425409" target="_blank" rel="noopener">Aditya Maternity &amp; Eye Hospital,<br>3, Dongargaon Rd, near पटेल रेसिडेंसी,<br>Garib Nawaz Colony, Mahalaxmi Nagar,<br>Shahada, Maharashtra 425409</a></li>
+        <li><a href="https://wa.me/917410586460" target="_blank" rel="noopener">+91 74105 86460</a></li>
+        <li><a href="#">Mon – Sun, 9am – 8pm</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 Krisha Beauty Parlour. All rights reserved.</p>
+    <p>Made with care in Shahada, Maharashtra.</p>
+  </div>
+</footer>
+
+<script>
+  // Mobile menu
+  const ham = document.getElementById('hamburger');
+  const menu = document.getElementById('mobileMenu');
+  const close = document.getElementById('mobileClose');
+
+  ham.addEventListener('click', () => {
+    menu.classList.add('open');
+    ham.setAttribute('aria-expanded', 'true');
+  });
+
+  close.addEventListener('click', () => {
+    menu.classList.remove('open');
+    ham.setAttribute('aria-expanded', 'false');
+  });
+
+  document.querySelectorAll('.mobile-link').forEach(link => {
+    link.addEventListener('click', () => {
+      menu.classList.remove('open');
+      ham.setAttribute('aria-expanded', 'false');
+    });
+  });
+
+  // FAQ accordion
+  document.querySelectorAll('.faq-q').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const item = btn.parentElement;
+      const isOpen = item.classList.contains('open');
+
+      document.querySelectorAll('.faq-item.open').forEach(el => {
+        el.classList.remove('open');
+        el.querySelector('.faq-q').setAttribute('aria-expanded', 'false');
+      });
+
+      if (!isOpen) {
+        item.classList.add('open');
+        btn.setAttribute('aria-expanded', 'true');
+      }
+    });
+  });
+
+  // Scroll animations
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
